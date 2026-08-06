@@ -2,16 +2,12 @@
 
 - 
 
-## Why
-
-- 
-
 ## Verification
 
 - [ ] `go test ./...`
 - [ ] CI passed
 
-## Risk and rollback
+## Risk
 
 - Risk:
 - Rollback plan:

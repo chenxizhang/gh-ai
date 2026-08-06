@@ -32,6 +32,12 @@ go build -o gh-ai ./cmd/gh-ai
 5. Agent 开始端到端执行：`ideation -> design -> implement -> verify`。
 6. CI 自动校验格式、构建与测试，PR 通过后再合并。
 
+### 贡献方式
+
+本仓库采用 Issue-first、Agent 驱动的维护方式，不接收外部 Pull Request。
+请使用 Issue 模板提交目标、成功标准、范围和上下文；维护者完成分诊并添加
+`triaged` 与 `agent-ready` 后，Agent 才会开始执行。
+
 ### 推荐标签语义
 
 - `needs-triage`: 新需求待分诊
