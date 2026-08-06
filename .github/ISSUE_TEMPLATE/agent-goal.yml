@@ -1,0 +1,52 @@
+name: Agent Goal / Feedback
+description: 提交可由 Agent 端到端处理的需求、改进或反馈
+title: "[agent-goal]: "
+labels:
+  - needs-triage
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 高层目标
+      description: 你想达成什么结果？
+      placeholder: 例如：提升 eval 评分覆盖面并减少误报
+    validations:
+      required: true
+
+  - type: textarea
+    id: success
+    attributes:
+      label: 成功标准（可验收）
+      description: 用可验证的方式描述“完成”是什么样子
+      placeholder: 例如：新增 3 个检查项；对应单测通过；README 更新
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 范围与边界
+      description: 明确 in-scope / out-of-scope
+      placeholder: 例如：只改 CLI 与文档；不改发布流程
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 现状与上下文
+      description: 相关文件、日志、复现步骤、链接等
+    validations:
+      required: false
+
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: 优先级
+      options:
+        - high
+        - medium
+        - low
+      default: 1
+    validations:
+      required: true

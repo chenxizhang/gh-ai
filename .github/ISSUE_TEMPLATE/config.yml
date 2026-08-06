@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Agentic Workflow Discussion
+    url: https://github.com/chenxizhang/gh-ai/discussions
+    about: 讨论流程改进、规范与长期路线
