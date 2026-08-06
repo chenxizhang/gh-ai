@@ -20,3 +20,22 @@ go build -o gh-ai ./cmd/gh-ai
 ./gh-ai init --path .
 ./gh-ai eval --path .
 ```
+
+## Agentic 维护工作流（反馈闭环）
+
+目标：你只提供高层目标与验收标准，Agent 负责从需求澄清到实现与验证。
+
+1. 任何人通过 Issue 模板提交需求/反馈。
+2. 自动工作流将 Issue 标记为 `needs-triage` 并引导补充信息。
+3. Agent 在 Issue 下先澄清问题与边界（如信息不足会追问）。
+4. 你完成分诊并打上 `triaged` + `agent-ready` 标签。
+5. Agent 开始端到端执行：`ideation -> design -> implement -> verify`。
+6. CI 自动校验格式、构建与测试，PR 通过后再合并。
+
+### 推荐标签语义
+
+- `needs-triage`: 新需求待分诊
+- `needs-info`: 关键信息不足
+- `triaged`: 已完成分诊
+- `agent-ready`: 允许 Agent 开始执行
+- `blocked`: 外部依赖阻塞

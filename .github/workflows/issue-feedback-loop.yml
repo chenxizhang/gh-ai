@@ -1,0 +1,103 @@
+name: issue-feedback-loop
+
+on:
+  issues:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  intake:
+    if: github.event.action == 'opened' || github.event.action == 'reopened'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure labels exist
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const defs = [
+              { name: 'needs-triage', color: 'FBCA04', description: 'New issue waiting for maintainer triage' },
+              { name: 'needs-info', color: 'D876E3', description: 'More context is required before implementation' },
+              { name: 'triaged', color: '0E8A16', description: 'Maintainer has triaged the issue' },
+              { name: 'agent-ready', color: '1D76DB', description: 'Approved for agent implementation' },
+              { name: 'blocked', color: 'B60205', description: 'Blocked by external dependency or decision' }
+            ];
+            for (const l of defs) {
+              try {
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  name: l.name,
+                  color: l.color,
+                  description: l.description
+                });
+              } catch (e) {
+                if (e.status !== 422) throw e;
+              }
+            }
+
+      - name: Add default intake label
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const labels = (context.payload.issue.labels || []).map(l => l.name);
+            if (!labels.includes('needs-triage')) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                labels: ['needs-triage']
+              });
+            }
+
+      - name: Post intake guidance
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              "Agent intake started.",
+              "",
+              "To move this issue into implementation:",
+              "1. Fill in goal + success criteria clearly.",
+              "2. Agent asks clarifying questions if needed.",
+              "3. Maintainer triages and adds labels: `triaged` and `agent-ready`.",
+              "4. Agent executes end-to-end: ideation -> design -> implement -> verify.",
+              "",
+              "If information is missing, label with `needs-info`."
+            ].join("\n");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+
+  ready-check:
+    if: github.event.action == 'labeled'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify when issue is ready for agent execution
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const labels = (context.payload.issue.labels || []).map(l => l.name);
+            const hasTriaged = labels.includes('triaged');
+            const hasAgentReady = labels.includes('agent-ready');
+            if (hasTriaged && hasAgentReady) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: [
+                  "Issue is ready for agent execution.",
+                  "",
+                  "Execution protocol:",
+                  "- Confirm scope and constraints",
+                  "- Propose minimal design",
+                  "- Implement with focused changes",
+                  "- Verify with tests/CI and report"
+                ].join("\n")
+              });
+            }
