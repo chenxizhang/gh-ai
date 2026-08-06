@@ -22,7 +22,7 @@ jobs:
           cache: true
 
       - name: Install gh-aw extension
-        uses: github/gh-aw-actions/setup-cli@ca8678ca22a7aab577514482576720da641e5661 # v0.82.9
+        uses: github/gh-aw-actions/setup-cli@c863074b673419603d146aab585e2986ef08deec # v0.84.3
         with:
           version: v0.82.9
 
