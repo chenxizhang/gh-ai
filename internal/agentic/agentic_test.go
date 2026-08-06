@@ -48,3 +48,15 @@ func TestRunEvalReportsScoreAndSuggestions(t *testing.T) {
 		t.Fatalf("expected suggestions in output: %q", output)
 	}
 }
+
+func TestRunEvalUsesExtensionCommandInSuggestions(t *testing.T) {
+	var out, errOut bytes.Buffer
+
+	code := Run([]string{"eval", "--path", t.TempDir()}, &out, &errOut)
+	if code != 0 {
+		t.Fatalf("Run returned %d, stderr: %s", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), "run `gh ai init`") {
+		t.Fatalf("unexpected eval output: %q", out.String())
+	}
+}

@@ -132,7 +132,7 @@ func evaluate(root string) (readinessReport, error) {
 		score += 20
 		details = append(details, loopConfig+" found")
 	} else {
-		suggestions = append(suggestions, "run `gh-ai init` to bootstrap "+loopConfig)
+		suggestions = append(suggestions, "run `gh ai init` to bootstrap "+loopConfig)
 	}
 
 	hasTests, err := hasFilesWithSuffix(root, "_test.go")
