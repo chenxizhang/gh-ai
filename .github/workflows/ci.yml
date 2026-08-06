@@ -2,6 +2,7 @@ name: ci
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, edited]
   push:
     branches:
       - main
@@ -36,3 +37,13 @@ jobs:
 
       - name: Test
         run: go test ./...
+
+      - name: Check completion checklist
+        if: github.event.pull_request.draft == false
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n' "$PR_BODY" | grep -Fq -- '- [ ]'; then
+            echo "Ready pull requests must not contain unchecked tasks."
+            exit 1
+          fi
