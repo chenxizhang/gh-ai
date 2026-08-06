@@ -21,6 +21,37 @@ go build -o gh-ai ./cmd/gh-ai
 ./gh-ai eval --path .
 ```
 
+输出示例：
+
+```text
+$ gh ai init --path .
+initialized: .agentic-loop.yml
+next: run `gh ai eval --path .` to inspect readiness
+
+$ gh ai eval --path .
+agentic readiness score: 100/100
+- go.mod found
+- README.md found
+- .agentic-loop.yml found
+- tests found
+- CI workflows found
+```
+
+## 安装
+
+发布版本包含 macOS、Linux 和 Windows 的预编译二进制文件。安装最新版本：
+
+```bash
+gh extension install chenxizhang/gh-ai
+```
+
+之后通过 GitHub CLI 调用：
+
+```bash
+gh ai init --path .
+gh ai eval --path .
+```
+
 ## Agentic 维护工作流（反馈闭环）
 
 目标：你只提供高层目标与验收标准，Agent 负责从需求澄清到实现与验证。

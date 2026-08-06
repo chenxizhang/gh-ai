@@ -62,7 +62,7 @@ func runInit(args []string, stdout io.Writer, stderr io.Writer) int {
 	}
 
 	fmt.Fprintf(stdout, "initialized: %s\n", target)
-	fmt.Fprintln(stdout, "next: run `gh-ai eval --path .` to inspect readiness")
+	fmt.Fprintln(stdout, "next: run `gh ai eval --path .` to inspect readiness")
 	return 0
 }
 
@@ -221,9 +221,9 @@ func hasFilesWithSuffix(root string, suffix string) (bool, error) {
 }
 
 func printUsage(w io.Writer) {
-	fmt.Fprintln(w, "gh-ai: maximize repository agentic loop")
+	fmt.Fprintln(w, "gh ai: maximize repository agentic loop")
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "usage:")
-	fmt.Fprintln(w, "  gh-ai init [--path <repo>]")
-	fmt.Fprintln(w, "  gh-ai eval [--path <repo>]")
+	fmt.Fprintln(w, "  gh ai init [--path <repo>]")
+	fmt.Fprintln(w, "  gh ai eval [--path <repo>]")
 }

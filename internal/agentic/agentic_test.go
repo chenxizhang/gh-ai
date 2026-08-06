@@ -22,6 +22,9 @@ func TestRunInitCreatesLoopConfig(t *testing.T) {
 	if !fileExists(target) {
 		t.Fatalf("expected %s to exist", target)
 	}
+	if !strings.Contains(out.String(), "next: run `gh ai eval --path .`") {
+		t.Fatalf("unexpected init output: %q", out.String())
+	}
 }
 
 func TestRunEvalReportsScoreAndSuggestions(t *testing.T) {
