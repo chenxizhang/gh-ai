@@ -22,6 +22,9 @@ func TestRunInitCreatesLoopConfig(t *testing.T) {
 	if !fileExists(target) {
 		t.Fatalf("expected %s to exist", target)
 	}
+	if !strings.Contains(out.String(), "next: run `gh ai eval --path .`") {
+		t.Fatalf("unexpected init output: %q", out.String())
+	}
 }
 
 func TestRunEvalReportsScoreAndSuggestions(t *testing.T) {
@@ -43,5 +46,17 @@ func TestRunEvalReportsScoreAndSuggestions(t *testing.T) {
 	}
 	if !strings.Contains(output, "suggestions:") {
 		t.Fatalf("expected suggestions in output: %q", output)
+	}
+}
+
+func TestRunEvalUsesExtensionCommandInSuggestions(t *testing.T) {
+	var out, errOut bytes.Buffer
+
+	code := Run([]string{"eval", "--path", t.TempDir()}, &out, &errOut)
+	if code != 0 {
+		t.Fatalf("Run returned %d, stderr: %s", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), "run `gh ai init`") {
+		t.Fatalf("unexpected eval output: %q", out.String())
 	}
 }
