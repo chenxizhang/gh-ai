@@ -6,8 +6,9 @@
 
 - [ ] Issue success criteria reconciled
 - [ ] `go test ./...`
-- [ ] CI passed
+- [ ] CI passed on the current PR HEAD
 - [ ] Secret and security checks passed
+- [ ] No unexplained incomplete tasks remain
 
 ## Risk
 
